@@ -17,20 +17,21 @@
 
 body{
     margin: 0;
-    min-width: 100vh;
     display: flex;
     flex-direction: column;
     font-family: 'Inter', sans-serif;
     background-color: #eeeeee;
+    overflow-x: hidden
 }
 
 /* Style da Navbar */
 
 .navbar {
     display: flex;
+    align-self: stretch;
     align-items: center;
     justify-content: space-between;
-    width: 100vw;
+    width: 100%;
     padding: 10px 2%;
     background-color: #FFCC00;
 }
@@ -110,7 +111,8 @@ body{
     background-color: #000;
     color: white;
     margin-top: 50px;
-    width: 100vw;
+    width: 100%;
+    align-self: stretch;
 }
 
 .conteudo-rodape {
