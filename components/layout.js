@@ -26,13 +26,13 @@ function carregarNavbar(){
                 <img src="../assets/img/Logo Grupo Cultural.png">
             </a>
             <div class="nav-links">
-                <a href="../pages/sobre.html" class="${paginaAtual === 'sobre.html' ? 'active' : ''}">
-                    <img class="icon" src="../assets/icons/Sobre.svg" alt="Sobre">
-                    <span>Sobre</span>
-                </a>
                 <a href="../pages/calendario.html" class="${paginaAtual === 'calendario.html' ? 'active' : ''}">
                     <img class="icon" src="../assets/icons/Calendario.svg" alt="Calendário">
                     <span>Calendário</span>
+                </a>
+                <a href="../pages/sobre.html" class="${paginaAtual === 'sobre.html' ? 'active' : ''}">
+                    <img class="icon" src="../assets/icons/Sobre.svg" alt="Sobre">
+                    <span>Sobre</span>
                 </a>
                 <a href="../pages/galeria.html" class="${paginaAtual === 'galeria.html' ? 'active' : ''}">
                     <img class="icon" src="../assets/icons/Galeria.svg" alt="Galeria">
