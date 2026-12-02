@@ -43,7 +43,7 @@ a:hover { text-decoration-thickness: 2px; }
   justify-content: center;
   padding: clamp(50px, 8vw, 90px) 20px;
   background-color: var(--doa-amarelo);
-  background-image: linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 40%)), url("img/gcdm.jpeg");
+  background-image: linear-gradient(rgb(0 0 0 / 25%), rgb(0 0 0 / 40%)), url("..img/doacoes/gcdm.jpeg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
