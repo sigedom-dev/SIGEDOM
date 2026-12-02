@@ -25,48 +25,74 @@
             pelo grupo em benefício da comunidade. Toda contribuição é voluntária e pode colaborar para
             que o grupo continue desenvolvendo suas atividades e alcançando mais pessoas.
         </p>
-        <section>
-            <div class="dados-pessoais">
-                <h2>Dados Pessoais</h2>
-                <form id="formulario-dados">
-                    <div>
-                        <label for="CPF/CNPJ" id="cpf">CPF/CNPJ:
-                            <span class="required" aria-hidden="true">*</span>
-                        </label>
-                    </div>
-                    <input type="" id="cpf" placeholder="123.456.789-10" pattern="[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{2}"
-                        maxlength="14">
-                    <div>
-                        <label for="Nome" id="nome">Nome Completo:
-                            <span class="required" aria-hidden="true">*</span>
-                        </label>
-                    </div>
-                    <input type="text" id="nome" placeholder="Nome Completo">
-                    <div>
-                        <label for="Email" id="email">E-mail:
-                            <span class="required" aria-hidden="true">*</span>
-                        </label>
-                    </div>
-                    <input type="email" id="email" placeholder="seuemail@gmail.com">
-                    <div>
-                        <label for="Telefone" id="telefone">Telefone:
-                            <span class="required" aria-hidden="true">*</span>
-                        </label>
-                    </div>
-                    <input type="text" id="telefone" placeholder="(00)00000-0000" pattern="[0-9]{2}-[0-9]{5}-[0-9]{4}"
-                        maxlength="11">
-                </form>
-            </div>
-        </section>
-        <div class="card-doacao">
-            <h2>Forma de Pagamento</h2>
-            <form id="formulario-doacao">
-                <div>
-                    <label for="valor-doacao">Valor da Doação (R$)
-                        <span class="required" aria-hidden="true">*</span>
-                    </label>
-                    <input type="number" id="valor-doacao" min="0.01" step="0.01" inputmode="decimal" placeholder="Exemplo: 20,00" required>
+
+        <form id="formulario-doacao" novalidate>
+
+            <section class="card" aria-labelledby="titulo-dados">
+                <div class="card-topo">
+                    <span class="numero">1</span>
+                    <h2 id="titulo-dados">Dados Pessoais</h2>
                 </div>
+
+                <div class="campo">
+                    <label for="cpf">CPF/CNPJ:</label>
+                    <div class="input-wrap">
+                        <input type="text" id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00"
+                            maxlength="18" autocomplete="off" required>
+                    </div>
+                    <small class="erro" data-erro="cpf"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="nome">Nome:</label>
+                    <div class="input-wrap">
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name"
+                            required>
+                    </div>
+                    <small class="erro" data-erro="nome"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail:</label>
+                    <div class="input-wrap">
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com"
+                            autocomplete="email" required>
+                    </div>
+                    <small class="erro" data-erro="email"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone:</label>
+                    <div class="input-wrap">
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" inputmode="tel"
+                            maxlength="15" autocomplete="tel" required>
+                    </div>
+                    <small class="erro" data-erro="telefone"></small>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="titulo-pagamento">
+                <div class="card-topo">
+                    <span class="numero">2</span>
+                    <h2 id="titulo-pagamento">Forma de Pagamento</h2>
+                </div>
+
+                <div class="campo">
+                    <label for="valor">Valor da Doação:</label>
+                    <div class="input-wrap input-wrap--valor">
+                        <span class="prefixo" aria-hidden="true">R$</span>
+                        <input type="text" id="valor" name="valor" inputmode="decimal" autocomplete="off" placeholder="20,00" required>
+                    </div>
+                    <small class="erro" data-erro="valor"></small>
+                </div>
+
+                <fieldset>
+                    <legend>Escolha uma forma de pagamento</legend>
+                    <div class="metodo-pagamento">
+                        <button class="opcao-pagamento" type="button" data-metodo="pix">Pix</button>
+                        <button class="opcao-pagamento" type="button" data-metodo="boleto">Boleto</button>
+                        <button class="opcao-pagamento" type="button" data-metodo="cartao">Cartão</button>
+                    </div>
                 <fieldset>
                     <legend>Escolha uma forma de pagamento</legend>
                     <div class="metodo-pagamento">
