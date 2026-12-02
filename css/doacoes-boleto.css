@@ -138,6 +138,11 @@ textarea:focus-visible {
     border-radius: 8px;
 }
 
+aside.info-seguranca {
+  max-width: 820px;
+  margin: 0 auto 1.5rem;
+}
+
 .info-seguranca h2 {
     margin: 0 0 4px;
     color: var(--doa-verde);
