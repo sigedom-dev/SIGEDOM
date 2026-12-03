@@ -11,30 +11,134 @@
     <div class="banner_calendario">
         <h1>CALENDÁRIO</h1>
     </div>
+    <main class="painel">
+        <!-- Botões que abrem as listas -->
+        <div class="atalhos">
+            <button class="atalho atalho--agenda" id="btn-agenda" type="button"
+                    aria-expanded="true" aria-controls="lista-agenda">
+                <svg class="atalho__icone" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+                    <path d="M8 3v4M16 3v4M3.5 10.5h17M8 15h5"/>
+                </svg>
+                <span class="atalho__texto">
+                    <strong>Agenda</strong>
+                    <small>Visualize e organize os eventos que você tem ou deseja participar.</small>
+                </span>
+                <span class="atalho__seta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg>
+                </span>
+            </button>
 
-    <section class="calendario" id="calendario">
-        <header class="calendario_cabecalho">
-            <button class="calendario_seta" id="mes-anterior" type="button" aria-label="Mês anterior">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+            <button class="atalho atalho--solicitacoes" id="btn-solicitacoes" type="button"
+                    aria-expanded="false" aria-controls="lista-solicitacoes">
+                <svg class="atalho__icone" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5"/>
+                    <path d="M18.5 3.5a2.1 2.1 0 0 1 3 3L12 16l-4 1 1-4z"/>
+                </svg>
+                <span class="atalho__texto">
+                    <strong>Solicitações</strong>
+                    <small>Envie sugestões e solicite novos eventos para a nossa comunidade.</small>
+                </span>
+                <span class="atalho__seta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg>
+                </span>
             </button>
-            <h2 class="calendario_titulo" id="titulo-mes" aria-live="polite">Outubro, 2026</h2>
-            <button class="calendario_seta" id="mes-seguinte" type="button" aria-label="Próximo mês">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
-            </button>
-        </header>
-        <div class="calendario_grade">
-            <div class="calendario_semana">
-                <span>DOM</span>
-                <span>SEG</span>
-                <span>TER</span>
-                <span>QUA</span>
-                <span>QUI</span>
-                <span>SEX</span>
-                <span>SÁB</span>
-            </div>
-            <div class="calendario_dias" id="dias"></div>
         </div>
-    </section>
+
+        <!-- Lista de eventos registrados -->
+        <section id="lista-agenda" class="lista" aria-label="Eventos registrados"></section>
+
+        <!-- Lista de solicitações -->
+        <section id="lista-solicitacoes" class="lista" aria-label="Minhas solicitações" hidden>
+            <button class="btn-solicitar" id="btn-novo" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg>
+                Solicitar Evento
+            </button>
+            <div id="itens-solicitacoes"></div>
+        </section>
+    </main>
+
+    <!-- Formulário de solicitação -->
+    <dialog id="modal" class="modal" aria-labelledby="modal-titulo">
+        <form id="form-solicitacao" novalidate>
+            <header class="modal__topo">
+                <h2 id="modal-titulo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg>
+                    <span id="modal-titulo-texto">Solicitar Evento</span>
+                </h2>
+                <button class="modal__fechar" id="modal-fechar" type="button" aria-label="Fechar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </header>
+
+            <div class="form__grade">
+                <label class="campo">Nome do Solicitante *
+                    <input type="text" name="nome" required minlength="3" maxlength="80"
+                           autocomplete="name" pattern="[A-Za-zÀ-ÿ' ]{3,80}"
+                           title="Use apenas letras e espaços (mínimo 3 caracteres)">
+                    <small class="erro"></small>
+                </label>
+
+                <label class="campo">Telefone *
+                    <input type="tel" name="telefone" required inputmode="numeric"
+                           autocomplete="tel-national" placeholder="(88) 99999-9999"
+                           maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}"
+                           title="Formato: (88) 99999-9999">
+                    <small class="erro"></small>
+                </label>
+
+                <label class="campo">Email *
+                    <input type="email" name="email" required maxlength="100"
+                           autocomplete="email" placeholder="nome@exemplo.com">
+                    <small class="erro"></small>
+                </label>
+
+                <label class="campo">Endereço *
+                    <input type="text" name="endereco" required minlength="5" maxlength="120"
+                           autocomplete="street-address" placeholder="Rua, número, bairro">
+                    <small class="erro"></small>
+                </label>
+
+                <label class="campo">Data *
+                    <input type="date" name="data" required>
+                    <small class="erro"></small>
+                </label>
+
+                <fieldset class="campo campo--horario">
+                    <legend>Horário *</legend>
+                    <div class="horario">
+                        <input type="time" name="inicio" required aria-label="Horário de início">
+                        <span>às</span>
+                        <input type="time" name="fim" required aria-label="Horário de término">
+                    </div>
+                    <small class="erro"></small>
+                </fieldset>
+
+                <label class="campo">Descrição do Evento *
+                    <textarea name="descricao" required minlength="10" maxlength="300" rows="3"></textarea>
+                    <small class="erro"></small>
+                </label>
+
+                <label class="campo">Tipo de apresentação *
+                    <select name="tipo" required>
+                        <option value="">Selecione…</option>
+                        <option>Teatro</option>
+                        <option>Dança</option>
+                        <option>Música</option>
+                        <option>Cinema</option>
+                        <option>Oficina</option>
+                        <option>Outro</option>
+                    </select>
+                    <small class="erro"></small>
+                </label>
+            </div>
+
+            <button class="btn-enviar" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5l17-8-6.5 17-2.8-7.2z"/></svg>
+                <span id="btn-enviar-texto">Enviar Solicitação</span>
+            </button>
+        </form>
+    </dialog>   
 
     <script src="../components/calendario.js" defer></script>
 
