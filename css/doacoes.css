@@ -25,7 +25,6 @@ body {
   background: var(--doa-fundo);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
 }
 
 button, input, select, textarea { font: inherit; }
@@ -49,6 +48,7 @@ a:hover { text-decoration-thickness: 2px; }
   background-repeat: no-repeat;
   text-align: center;
   overflow: hidden;
+  line-height: 1.6;
 }
 
 .hero > div { width: min(100%, 900px); margin: auto; }
