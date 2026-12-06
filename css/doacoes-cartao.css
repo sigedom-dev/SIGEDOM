@@ -59,13 +59,15 @@ textarea:focus-visible {
     transform: translateY(0);
 }
 
-.pagina-cartao {
-    width: min(100% - 32px, 900px);
+.pagina-pagamento {
+    width: min(100% - 32px, 820px);
     margin: 44px auto 76px;
+    display: grid;
+    gap: 24px;
 }
 
 .cabecalho-pagina {
-    margin-bottom: 28px;
+    margin-bottom: 0;
     text-align: center;
 }
 
@@ -81,7 +83,7 @@ textarea:focus-visible {
 }
 
 .card-pagamento {
-    margin: 22px 0;
+    margin: 0;
     padding: clamp(22px, 4vw, 36px);
     background: var(--doa-amarelo);
     border: 1px solid var(--doa-borda);
@@ -165,8 +167,12 @@ textarea:focus-visible {
 }
 
 .voltar-doacao {
-    margin-top: 28px;
+    margin-top: 0;
     text-align: center;
+}
+
+aside.info-seguranca {
+    margin: 0;
 }
 
 .voltar-doacao a {
