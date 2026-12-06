@@ -1,16 +1,104 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <meta charset="UTF-8">
     <title>Doações</title>
     <script src="../components/layout.js" defer></script>
+    <script src="../components/doaçoes.js" defer></script>
+    <link rel="stylesheet" href="../css/doacoes.css">
 </head>
 <body>
     <nav id="navbar"></nav>
+    <section class="hero">
+        <div>
+            <h1>Doações</h1>
+            <p>Seu apoio contribui para manter viva a cultura e fortalecer as atividades do Grupo Cultural Dom Maurício.
+            </p>
+        </div>
+    </section>
 
-    <main>
+    <main id="doacao">
+        <p class="intro">
+            As doações representam uma forma de apoiar a continuidade das atividades desenvolvidas pelo
+            Grupo Cultural Dom Maurício. As contribuições recebidas podem auxiliar na realização de
+            apresentações, oficinas, eventos culturais, manutenção de materiais e demais ações promovidas
+            pelo grupo em benefício da comunidade. Toda contribuição é voluntária e pode colaborar para
+            que o grupo continue desenvolvendo suas atividades e alcançando mais pessoas.
+        </p>
 
+        <form id="formulario-doacao" novalidate>
+
+            <section class="card" aria-labelledby="titulo-dados">
+                <div class="card-topo">
+                    <span class="numero">1</span>
+                    <h2 id="titulo-dados">Dados Pessoais</h2>
+                </div>
+
+                <div class="campo">
+                    <label for="cpf">CPF/CNPJ:</label>
+                    <div class="input-wrap">
+                        <input type="text" id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00"
+                            maxlength="18" autocomplete="off" required>
+                    </div>
+                    <small class="erro" data-erro="cpf"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="nome">Nome:</label>
+                    <div class="input-wrap">
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name"
+                            required>
+                    </div>
+                    <small class="erro" data-erro="nome"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail:</label>
+                    <div class="input-wrap">
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com"
+                            autocomplete="email" required>
+                    </div>
+                    <small class="erro" data-erro="email"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone:</label>
+                    <div class="input-wrap">
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" inputmode="tel"
+                            maxlength="15" autocomplete="tel" required>
+                    </div>
+                    <small class="erro" data-erro="telefone"></small>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="titulo-pagamento">
+                <div class="card-topo">
+                    <span class="numero">2</span>
+                    <h2 id="titulo-pagamento">Forma de Pagamento</h2>
+                </div>
+
+                <div class="campo">
+                    <label for="valor">Valor da Doação:</label>
+                    <div class="input-wrap input-wrap--valor">
+                        <span class="prefixo" aria-hidden="true">R$</span>
+                        <input type="text" id="valor" name="valor" inputmode="decimal" autocomplete="off" placeholder="20,00" required>
+                    </div>
+                    <small class="erro" data-erro="valor"></small>
+                </div>
+
+                <fieldset>
+                    <legend>Escolha uma forma de pagamento</legend>
+                    <div class="metodo-pagamento">
+                        <button class="opcao-pagamento" type="submit" formaction="doacoes-pix.html">Pix</a>
+                        <button class="opcao-pagamento" type="submit" formaction="doacoes-boleto.html">Boleto</a>
+                        <button class="opcao-pagamento" type="submit" formaction="doacoes-cartao.html">Cartão</a>
+                    </div>
+                </fieldset>
+                <p class="info">A contribuição é voluntária. Escolha a forma de pagamento para continuar.</p>
+            </form>
+        </div>
     </main>
     
-    <div id="rodape"></div>
+    <footer id="rodape"></footer>
 </body>
 </html>

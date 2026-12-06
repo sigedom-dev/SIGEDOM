@@ -26,13 +26,13 @@ function carregarNavbar(){
                 <img src="../assets/img/Logo Grupo Cultural.png">
             </a>
             <div class="nav-links">
-                <a href="../pages/sobre.html" class="${paginaAtual === 'sobre.html' ? 'active' : ''}">
-                    <img class="icon" src="../assets/icons/Sobre.svg" alt="Sobre">
-                    <span>Sobre</span>
-                </a>
                 <a href="../pages/calendario.html" class="${paginaAtual === 'calendario.html' ? 'active' : ''}">
                     <img class="icon" src="../assets/icons/Calendario.svg" alt="Calendário">
                     <span>Calendário</span>
+                </a>
+                <a href="../pages/sobre.html" class="${paginaAtual === 'sobre.html' ? 'active' : ''}">
+                    <img class="icon" src="../assets/icons/Sobre.svg" alt="Sobre">
+                    <span>Sobre</span>
                 </a>
                 <a href="../pages/galeria.html" class="${paginaAtual === 'galeria.html' ? 'active' : ''}">
                     <img class="icon" src="../assets/icons/Galeria.svg" alt="Galeria">
@@ -44,10 +44,12 @@ function carregarNavbar(){
                 </a>
             </div>
             <div class="user-container">
-                <img class="profile" src="../assets/icons/Avatar generico.svg" alt="Meu perfil">
+                <img class="profile" src="../assets/icons/Avatar-Generico.svg" alt="Meu perfil">
                 <div class="user-info">
                     <span>Meu perfil</span>
-                    <img class="seta-icon" src="../assets/icons/Seta-bandeja-perfil.svg">
+                    <svg width="16" height="10" viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg">
+                        <polyline points="1,1 8,9 15,1"     fill="none"                     stroke="currentColor"   stroke-width="2"                      stroke-linecap="round"  stroke-linejoin="round" />
+                    </svg>
                 </div>
             </div>
         </nav>
@@ -65,28 +67,28 @@ function carregarRodape(){
                 
                 <div class="rodape-links">
                     <a href="https://instagram.com/grupodommauricio" target="_blank" aria-label="Instagram">
-                        <img src="../assets/icons/icon instagram.svg" alt="Instagram">
+                        <img src="../assets/icons/Icon-Instagram.svg" alt="Instagram" draggable="false">
                         <span>@grupodommauricio</span>
                     </a>
                     <a href="https://facebook.com/mauricioGC" target="_blank" aria-label="Facebook">
-                        <img src="../assets/icons/icon facebook.svg" alt="Facebook">
+                        <img src="../assets/icons/Icon-Facebook.svg" alt="Facebook" draggable="false">
                         <span>mauricioGC</span>
                     </a>
                     <a href="https://youtube.com/@grupoculturaldedommauricio3986" target="_blank" aria-label="YouTube">
-                        <img src="../assets/icons/icon youtube.svg" alt="YouTube">
+                        <img src="../assets/icons/Icon-Youtube.svg" alt="YouTube" draggable="false">
                         <span>@grupoculturaldedommauricio3986</span>
                     </a>
                     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=grupoculturaldedommauricio@gmail.com" aria-label="E-mail">
-                        <img src="../assets/icons/icon email.svg" alt="E-mail">
+                        <img src="../assets/icons/Icon-Email.svg" alt="E-mail" draggable="false">
                         <span>grupoculturaldedommauricio@gmail.com</span>
                     </a>
                 </div>
             </div>
             <div class="logo-parceiros">
-                    <img src="../assets/img/Logo Grupo Cultural.png" alt="Logo Dom Mauricio">
+                    <img src="../assets/img/Logo Grupo Cultural.png" alt="Logo Dom Mauricio" draggable="false">
                     <span>ESTE PROJETO É APOIADO PELO MINISTÉRIO DA CULTURA E PELA SECRETARIA DA CULTURA DO CEARÁ COM RECURSOS PROVENIENTES DA LEI FERDERAL N°14.399 DE JULHO DE 2022</span>
-                    <img src="../assets/img/Logo governo do estado ceará.png" alt="Logo Governo do Estado do Ceará">
-                    <img src="../assets/img/Logos cultura.png" alt="Logo PNAB, Ministério da Cultura e Governo Federal Brasil">
+                    <img src="../assets/img/Logo governo do estado ceará.png" alt="Logo governo do estado ceará.png" draggable="false">
+                    <img src="../assets/img/Logos cultura.png" alt="Logo PNAB, Ministério da Cultura e Governo Federal Brasil" draggable="false">
                 </div>
         </footer>
     `;
