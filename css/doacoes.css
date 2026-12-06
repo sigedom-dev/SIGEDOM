@@ -64,7 +64,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero p { max-width: 720px; margin: auto; color: var(--doa-superficie); }
 
 main#doacao {
-  width: min(100% - 2rem, 900px);
+  width: min(100% - 2rem, 820px);
   margin: 42px auto 64px;
 }
 
