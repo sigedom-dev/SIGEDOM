@@ -18,7 +18,7 @@ passwordToggle.addEventListener("click", () => {
 // O botão é propositalmente independente dos campos: não valida,
 // não envia e não armazena e-mail ou senha.
 loginButton.addEventListener("click", () => {
-  window.location.href = "../pages/calendario.html";
+  window.location.href = "../SIGEDOM/pages/calendario.html";
 });
 
 // O link de recuperação é apenas visual nesta versão conceitual.
