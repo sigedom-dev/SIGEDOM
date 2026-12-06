@@ -75,6 +75,7 @@ textarea:focus-visible {
     margin: 0 0 12px;
     color: var(--doa-verde);
     font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-family: Georgia, "Times New Roman", Times, serif;
 }
 
 .cabecalho-pagina p {
