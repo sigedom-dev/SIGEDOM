@@ -87,7 +87,7 @@ function configurarMenuUsuario() {
             fechar();
 
             if (item.dataset.acao === "sair") {
-                window.location.href = "../SIGEDOM/index.html";
+                window.location.href = "../index.html";
             } else {
                 console.log("Ação (placeholder):", item.dataset.acao);
             }
