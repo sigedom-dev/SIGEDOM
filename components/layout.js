@@ -87,7 +87,7 @@ function configurarMenuUsuario() {
             fechar();
 
             if (item.dataset.acao === "sair") {
-                window.location.href = "index.html";
+                window.location.href = new URL("../index.html", window.location.href).href;
             } else {
                 console.log("Ação (placeholder):", item.dataset.acao);
             }
