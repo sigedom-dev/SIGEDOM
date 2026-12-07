@@ -1,4 +1,4 @@
-function carregarHead(){
+function carregarHead() {
     const tituloPagina = document.title || "Página";
 
     const headContent = `
@@ -14,9 +14,9 @@ function carregarHead(){
 }
 
 
-function carregarNavbar(){
+function carregarNavbar() {
     const navbar = document.getElementById("navbar");
-    if(!navbar) return;
+    if (!navbar) return;
 
     const paginaAtual = window.location.pathname.split("/").pop();
 
@@ -43,20 +43,67 @@ function carregarNavbar(){
                     <span>Doações</span>
                 </a>
             </div>
-            <div class="user-container">
-                <img class="profile" src="../assets/icons/Avatar-Generico.svg" alt="Meu perfil">
-                <div class="user-info">
-                    <span>Meu perfil</span>
-                    <svg width="16" height="10" viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg">
-                        <polyline points="1,1 8,9 15,1"     fill="none"                     stroke="currentColor"   stroke-width="2"                      stroke-linecap="round"  stroke-linejoin="round" />
-                    </svg>
-                </div>
+            <div class="user-menu">
+                <button class="user-container" id="user-btn" type="button"
+                        aria-haspopup="menu" aria-expanded="false" aria-controls="user-dropdown">
+                    <img class="profile" src="../assets/icons/Avatar-Generico.svg" alt="">
+                    <div class="user-info">
+                        <span>Meu perfil</span>
+                        <svg class="user-seta" width="16" height="10" viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <polyline points="1,1 8,9 15,1" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round"stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </button>
+                <ul class="user-dropdown" id="user-dropdown" role="menu" hidden>
+                    <li role="none"><button type="button" role="menuitem" data-acao="configuracoes">Configurações</button></li>
+                    <li role="none"><button type="button" role="menuitem" data-acao="sair">Sair</button></li>
+                </ul>
             </div>
         </nav>
     `;
 }
 
-function carregarRodape(){
+function configurarMenuUsuario() {
+    const btn = document.getElementById("user-btn");
+    const menu = document.getElementById("user-dropdown");
+    if (!btn || !menu) return;
+
+    const fechar = () => {
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+    };
+
+    btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const abrir = menu.hidden;
+        menu.hidden = !abrir;
+        btn.setAttribute("aria-expanded", String(abrir));
+    });
+
+    // Placeholders: por enquanto só fecham o menu
+    menu.querySelectorAll("[role='menuitem']").forEach(item => {
+        item.addEventListener("click", () => {
+            fechar();
+
+            if (item.dataset.acao === "sair") {
+                window.location.href = "../SIGEDOM/index.html";
+            } else {
+                console.log("Ação (placeholder):", item.dataset.acao);
+            }
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target)) fechar();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { fechar(); btn.focus(); }
+    });
+}
+
+function carregarRodape() {
     const rodape = document.getElementById("rodape");
     if (!rodape) return;
 
@@ -98,5 +145,6 @@ function carregarRodape(){
 document.addEventListener("DOMContentLoaded", () => {
     carregarHead();
     carregarNavbar();
+    configurarMenuUsuario();
     carregarRodape();
 });
