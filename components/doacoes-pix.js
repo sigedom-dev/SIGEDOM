@@ -92,7 +92,7 @@ function gerarPayloadPix(valor) {
 
 function iniciarPix(dados) {
     const payload = gerarPayloadPix(dados.valor);
-    const qr = document.getElementById("qr-pix");
+    const qr = document.getElementById("pix-qr");
     const campo = document.getElementById("codigo-pix");
     const botao = document.getElementById("copiar-cod");
     const mensagem = document.getElementById("mensagem-pix");
